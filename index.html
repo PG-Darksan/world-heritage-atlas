@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界遺産アトラス — 世界地図から巡る場所・歴史・登録経緯・雑学図鑑</title>
+  <meta
+    name="description"
+    content="世界地図と衛星写真でユネスコ世界遺産45選を巡るインタラクティブ図鑑。各遺産の正確な場所・歴史年表・世界遺産登録の経緯・知られざる雑学やトリビアクイズをわかりやすく紹介します。"
+  />
+  <link rel="canonical" href="https://pg-darksan.github.io/world-heritage-atlas/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="世界遺産アトラス" />
+  <meta property="og:title" content="世界遺産アトラス — 世界地図から巡る場所・歴史・登録経緯・雑学図鑑" />
+  <meta
+    property="og:description"
+    content="世界地図・衛星写真から巡る世界遺産45選。登録の経緯、歴史年表、知られざる雑学、トリビアクイズまで収録。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/world-heritage-atlas/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/world-heritage-atlas/assets/images/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Self-hosted Leaflet & Styles -->
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "世界遺産アトラス",
+      "url": "https://pg-darksan.github.io/world-heritage-atlas/",
+      "inLanguage": "ja",
+      "description": "世界地図を見ながらユネスコ世界遺産の場所・歴史・登録の経緯・雑学を紹介するインタラクティブWeb図鑑"
+    }
+  </script>
+</head>
+<body>
+  <!-- =====================================================================
+       Sticky Masthead Header
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" id="brand-home-link" aria-label="世界遺産アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" decoding="async" />
+        <span class="brand-titles">
+          <span class="brand-name">世界遺産アトラス</span>
+          <span class="brand-sub">World Heritage Atlas</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="主要ナビゲーション">
+        <a class="nav-link" href="#map-explorer">世界地図</a>
+        <a class="nav-link" href="#era-timeline">時代年表</a>
+        <a class="nav-link" href="#unesco-guide">世界遺産の歴史</a>
+        <a class="nav-link" href="#trivia-quiz">雑学クイズ</a>
+      </nav>
+
+      <div class="header-tools">
+        <a
+          class="header-counter"
+          href="#visitor-counter-panel"
+          id="header-counter-link"
+          title="累計来客数カウンターの詳細を見る"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="counter-label">来客数</span>
+          <span class="counter-digits" id="header-visitor-count">-----</span>
+        </a>
+
+        <a
+          class="header-pr-link"
+          id="header-pr-link"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          title="PR：HisatorNotebook — マインドマップ・ノート・AI統合ワークスペース"
+        >
+          <img
+            class="header-pr-logo"
+            src="./assets/images/hisator-logo.webp"
+            width="22"
+            height="22"
+            alt=""
+            decoding="async"
+          />
+          <span class="header-pr-name">HisatorNotebook</span>
+          <span class="pr-tag-mini">PR</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="ダークテーマに切り替え"
+          title="表示テーマを切り替え（羊皮紙 / ナイトアトラス）"
+        >
+          <span id="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         Compact Editorial Intro Bar
+         =================================================================== -->
+    <section class="atlas-intro" aria-labelledby="atlas-main-heading">
+      <div class="container intro-bar">
+        <div class="intro-heading-wrap">
+          <h1 class="atlas-title" id="atlas-main-heading">世界地図から巡る、人類と地球の記憶</h1>
+          <p class="atlas-lead">
+            6大陸のユネスコ世界遺産45選を地図と衛星写真で探索。各遺産の場所・歴史年表・登録に至った経緯・知られざる雑学をひと目で辿れます。
+          </p>
+        </div>
+
+        <div class="intro-metrics" aria-label="収録データ概要">
+          <div class="metric-chip">
+            <span class="metric-chip-val" id="metric-total-sites">45</span>
+            <span class="metric-chip-label">収録世界遺産</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-chip-val" id="metric-total-trivia">135</span>
+            <span class="metric-chip-label">雑学・トリビア</span>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-chip-val" id="metric-explored-progress">0 / 45</span>
+            <span class="metric-chip-label">あなたの踏破数</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Primary Interactive World Map & Live Inspector Stage
+         =================================================================== -->
+    <section class="explorer-section" id="map-explorer" aria-label="世界地図エクスプローラー">
+      <div class="container">
+        <!-- Region & Category Control Strip -->
+        <div class="explorer-controls">
+          <div class="region-tabs" id="region-tabs" role="group" aria-label="地域ズーム">
+            <button type="button" class="filter-btn is-active" data-region="all" id="region-btn-all">世界全体</button>
+            <button type="button" class="filter-btn" data-region="japan" id="region-btn-japan">日本</button>
+            <button type="button" class="filter-btn" data-region="asia" id="region-btn-asia">アジア</button>
+            <button type="button" class="filter-btn" data-region="europe" id="region-btn-europe">ヨーロッパ</button>
+            <button type="button" class="filter-btn" data-region="mideast-africa" id="region-btn-mideast-africa">中東・アフリカ</button>
+            <button type="button" class="filter-btn" data-region="americas" id="region-btn-americas">南北アメリカ</button>
+            <button type="button" class="filter-btn" data-region="oceania" id="region-btn-oceania">オセアニア</button>
+          </div>
+
+          <div class="controls-right">
+            <div class="category-filters" id="category-filters" role="group" aria-label="遺産種別フィルタ">
+              <button type="button" class="filter-btn is-active" data-category="all" id="cat-btn-all">すべて</button>
+              <button type="button" class="filter-btn" data-category="cultural" id="cat-btn-cultural">
+                <span class="cat-dot cat-dot--cultural" aria-hidden="true"></span>文化
+              </button>
+              <button type="button" class="filter-btn" data-category="natural" id="cat-btn-natural">
+                <span class="cat-dot cat-dot--natural" aria-hidden="true"></span>自然
+              </button>
+              <button type="button" class="filter-btn" data-category="mixed" id="cat-btn-mixed">
+                <span class="cat-dot cat-dot--mixed" aria-hidden="true"></span>複合
+              </button>
+              <button type="button" class="filter-btn" data-category="danger" id="cat-btn-danger">
+                <span class="cat-dot cat-dot--danger" aria-hidden="true"></span>危機
+              </button>
+            </div>
+
+            <button type="button" class="btn-journey" id="random-journey-btn" title="ランダムな世界遺産へ地図で飛ぶ">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+              <span>ランダムに旅する</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Map Stage + Dossier / Directory Inspector -->
+        <div class="explorer-grid">
+          <!-- Interactive World Map -->
+          <div class="map-stage">
+            <div id="heritage-map" role="application" aria-label="世界遺産インタラクティブ世界地図"></div>
+
+            <!-- Map Style Switcher -->
+            <div class="map-style-bar" role="group" aria-label="地図スタイル切替">
+              <button type="button" class="map-style-btn is-active" data-map-style="voyager" id="style-btn-voyager">通常地図</button>
+              <button type="button" class="map-style-btn" data-map-style="satellite" id="style-btn-satellite">衛星写真</button>
+              <button type="button" class="map-style-btn" data-map-style="atlas" id="style-btn-atlas">白地図</button>
+            </div>
+
+            <!-- Legend & Live Coordinates HUD -->
+            <div class="map-hud-bottom" aria-label="地図凡例と座標">
+              <span class="legend-item"><span class="cat-dot cat-dot--cultural"></span>文化遺産</span>
+              <span class="legend-item"><span class="cat-dot cat-dot--natural"></span>自然遺産</span>
+              <span class="legend-item"><span class="cat-dot cat-dot--mixed"></span>複合遺産</span>
+              <span class="legend-item"><span class="cat-dot cat-dot--danger"></span>危機遺産枠</span>
+              <span class="coord-readout" id="coord-readout">22.00°N, 18.00°E</span>
+            </div>
+          </div>
+
+          <!-- Right Inspector Panel -->
+          <aside class="inspector-panel" id="inspector-panel" aria-label="世界遺産インスペクター">
+            <div class="inspector-tabs" role="tablist">
+              <button
+                type="button"
+                class="inspector-tab is-active"
+                id="tab-dossier"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-dossier"
+              >
+                選択中の遺産解説
+              </button>
+              <button
+                type="button"
+                class="inspector-tab"
+                id="tab-directory"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-directory"
+              >
+                一覧・検索 (<span id="directory-tab-count">45</span>)
+              </button>
+            </div>
+
+            <div class="inspector-body">
+              <!-- Tab 1: Active Heritage Dossier -->
+              <div id="panel-dossier" role="tabpanel" aria-labelledby="tab-dossier"></div>
+
+              <!-- Tab 2: Searchable Directory -->
+              <div id="panel-directory" role="tabpanel" aria-labelledby="tab-directory" hidden>
+                <div class="directory-toolbar">
+                  <div class="search-box">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                      type="search"
+                      class="search-input"
+                      id="site-search-input"
+                      placeholder="遺産名・国名・歴史・雑学で検索…"
+                      aria-label="世界遺産を検索"
+                    />
+                    <button type="button" class="search-clear" id="site-search-clear" aria-label="検索をクリア">&times;</button>
+                  </div>
+
+                  <div class="directory-subbar">
+                    <span id="directory-result-label">45件を表示</span>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                      <button type="button" class="bookmark-filter-btn" id="bookmark-only-btn">
+                        しおり (<span id="bookmark-count">0</span>)
+                      </button>
+                      <select class="sort-select" id="site-sort-select" aria-label="並び替え">
+                        <option value="region">地域順</option>
+                        <option value="year-asc">登録年（古い順）</option>
+                        <option value="year-desc">登録年（新しい順）</option>
+                        <option value="name">名前順</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <ul class="site-list" id="site-directory-list"></ul>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Era Timeline Section (時代を旅する年表)
+         =================================================================== -->
+    <section class="content-section" id="era-timeline" aria-labelledby="era-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Chronological Journey</span>
+            <h2 class="section-title" id="era-heading">時代から辿る世界遺産タイムライン</h2>
+            <p class="section-desc">
+              紀元前3000年の古代巨石・ピラミッドから、中世の帝国、20世紀の平和記念碑、そして数十億年の地球史まで。時代ごとに選んで世界地図へひとっ飛びできます。
+            </p>
+          </div>
+        </div>
+
+        <div class="era-tabs" id="era-tabs" role="tablist" aria-label="時代区分フィルタ"></div>
+        <div class="timeline-grid" id="timeline-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         UNESCO World Heritage History & Guide (世界遺産の経緯と仕組み)
+         =================================================================== -->
+    <section class="content-section" id="unesco-guide" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Origins &amp; Convention</span>
+            <h2 class="section-title" id="guide-heading">世界遺産はなぜ生まれたのか？ — 条約の経緯と登録の仕組み</h2>
+            <p class="section-desc">
+              今や世界1,200件を超える世界遺産制度の誕生秘話、3つのカテゴリー、10の厳格な登録基準、そして異例の「登録抹消」の歴史をわかりやすく解説します。
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="editorial-card">
+            <h3>すべての始まりは「1960年・アブ・シンベル神殿の水没危機」</h3>
+            <p>
+              1960年、エジプトが近代化のためにナイル川へ「アスワン・ハイ・ダム」の建設を開始すると、紀元前13世紀にラムセス2世が築いた壮大な<strong>アブ・シンベル神殿</strong>をはじめとするヌビア遺跡群が永久に人造湖の底へ沈む危機に瀕しました。
+            </p>
+            <p>
+              エジプトとスーダンの要請を受けたユネスコ（UNESCO）が全世界に緊急救済を呼びかけると、約50カ国が資金と技術を出し合い、神殿を1,036個のブロックに切断して60m高い高台へ丸ごと移設する大作戦を1968年に成功させました。この出来事と1966年のヴェネツィア大水害への国際救済を機に、「一国の枠を超えて人類共通の宝を未来へ引き継ぐ」理念が生まれ、<strong>1972年に世界遺産条約</strong>が採択されました。
+            </p>
+            <p>
+              そして<strong>1978年</strong>、エクアドルのガラパゴス諸島やアメリカのイエローストーン、エチオピアのラリベラの岩窟教会群など記念すべき最初の12件が登録され、現在へと続いています。
+              <button type="button" class="text-link-btn" data-fly-site="abu-simbel" style="margin-left:4px;">
+                地図でアブ・シンベル神殿を見る →
+              </button>
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <h3>3つの種別と「危機遺産」「負の遺産」</h3>
+            <div class="type-breakdown">
+              <div class="type-row">
+                <span class="type-swatch" style="background:var(--cat-cultural);"></span>
+                <div>
+                  <strong>文化遺産（Cultural）</strong>
+                  <p>顕著な普遍的価値を持つ記念物・建造物群・遺跡。登録基準 (i)〜(vi) のいずれかを満たす必要があります（全体の約8割）。</p>
+                </div>
+              </div>
+              <div class="type-row">
+                <span class="type-swatch" style="background:var(--cat-natural);"></span>
+                <div>
+                  <strong>自然遺産（Natural）</strong>
+                  <p>類まれな自然美・地球形成史・生態系・絶滅危惧種の生息地。登録基準 (vii)〜(x) が対象です。</p>
+                </div>
+              </div>
+              <div class="type-row">
+                <span class="type-swatch" style="background:var(--cat-mixed);"></span>
+                <div>
+                  <strong>複合遺産（Mixed）</strong>
+                  <p>文化と自然の双方の基準を同時に満たす希少な遺産。マチュ・ピチュやウルル-カタ・ジュタなど世界でも約3%のみです。</p>
+                </div>
+              </div>
+              <div class="type-row">
+                <span class="type-swatch" style="background:var(--cat-danger);"></span>
+                <div>
+                  <strong>危機遺産 &amp; 負の遺産</strong>
+                  <p>紛争・開発・気候変動で価値が脅かされる遺産は「危機遺産」に指定され国際支援を呼びかけます。また原爆ドームやアウシュヴィッツのように悲劇を忘れないための「負の遺産」も存在します。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 10 Official Criteria -->
+        <div class="editorial-card" style="margin-bottom:24px;">
+          <h3>ユネスコ世界遺産 10の登録基準（Criteria i〜x）</h3>
+          <p>
+            世界遺産として認められるには、以下の10項目のうち少なくとも1つ以上を満たし、さらに「真実性（オリジナルの価値）」と「完全性（保存管理体制）」が厳しく審査されます。
+          </p>
+          <div class="criteria-grid" id="criteria-grid"></div>
+        </div>
+
+        <!-- 3 Delisted Sites Column -->
+        <div class="editorial-card">
+          <h3>雑学コラム：世界遺産を取り消された希少な3つの遺産（登録抹消）</h3>
+          <p>
+            世界遺産は一度登録されたら永遠に安泰ではありません。開発や環境破壊で「顕著な普遍的価値」が失われたと判断された場合、リストから完全に抹消されます。長い歴史の中で抹消されたのは以下の3件だけです。
+          </p>
+          <div class="delisted-grid" id="delisted-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Interactive Trivia Quiz Section (世界遺産トリビアクイズ)
+         =================================================================== -->
+    <section class="content-section" id="trivia-quiz" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Interactive Quiz</span>
+            <h2 class="section-title" id="quiz-heading">世界遺産 雑学・経緯チャレンジクイズ</h2>
+            <p class="section-desc">
+              全20問のプールから10問を出題。回答後は解説を読みながら、そのまま世界地図で現地の場所へ飛ぶこともできます。
+            </p>
+          </div>
+          <button type="button" class="btn" id="quiz-restart-btn">新しい10問に挑戦する</button>
+        </div>
+
+        <div class="quiz-shell" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         HisatorNotebook Sponsored PR Banner (hisator-notebook.com)
+         =================================================================== -->
+    <section class="promo-section" id="hisator-promo" aria-label="スポンサー広告 HisatorNotebook">
+      <div class="container">
+        <aside class="hisator-banner" aria-label="PR：HisatorNotebook のご案内">
+          <div class="hisator-logo-wrap">
+            <img
+              src="./assets/images/hisator-logo.webp"
+              width="60"
+              height="60"
+              alt="HisatorNotebook アプリアイコン"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div>
+            <div class="hisator-eyebrow">
+              <span class="hisator-ad-badge">広告 · PR</span>
+              <span class="hisator-domain">hisator-notebook.com</span>
+              <span>Windows / Android 対応 · オールインワンAIワークスペース</span>
+            </div>
+            <h2 class="hisator-title">世界遺産の歴史メモや旅の計画を、HisatorNotebook でマインドマップ整理</h2>
+            <p class="hisator-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDFへの直接書き込み・動画学習・4画面分割・AI連携（ChatGPT / Gemini / Claude）をひとつに統合した次世代ノートアプリ。世界遺産検定の勉強、歴史の因果関係マップづくり、旅行プランの資料まとめまでこれ1つで完結します。
+            </p>
+            <ul class="hisator-features">
+              <li>階層マインドマップ＆ミニマップ</li>
+              <li>PDF直接書き込み・Markdown</li>
+              <li>2分割・4画面分割ワークスペース</li>
+              <li>3大AI＆資格試験対策連携</li>
+              <li>Windows / Android 30言語対応</li>
+            </ul>
+          </div>
+
+          <div class="hisator-cta-col">
+            <a
+              class="btn-hisator-gold"
+              id="promo-hisator-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <p class="hisator-cta-note">hisator-notebook.com へ移動します（無料版あり）</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Site Footer with Dedicated Visitor Counter Panel (来客数カウンター)
+       ===================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <!-- Dedicated Visitor Counter Widget -->
+      <section class="visitor-counter-panel" id="visitor-counter-panel" aria-labelledby="visitor-counter-heading">
+        <div class="visitor-heading">
+          <strong id="visitor-counter-heading">来客数カウンター — Atlas Visitor Ledger</strong>
+          <span class="visitor-status-line">
+            <span class="status-dot" id="visitor-status-dot" aria-hidden="true"></span>
+            <span id="visitor-status-text">カウントを読み込み中…</span>
+          </span>
+        </div>
+
+        <div class="visitor-stats-grid">
+          <div class="visitor-stat-box">
+            <span class="visitor-stat-label">累計来客数（全訪問者）</span>
+            <span class="visitor-stat-value" id="footer-visitor-total">------</span>
+            <span class="visitor-stat-unit">名</span>
+          </div>
+          <div class="visitor-stat-box">
+            <span class="visitor-stat-label">本日の来客数（日本時間）</span>
+            <span class="visitor-stat-value" id="footer-visitor-today">---</span>
+            <span class="visitor-stat-unit">名</span>
+          </div>
+          <div class="visitor-stat-box">
+            <span class="visitor-stat-label">あなたの訪問回数</span>
+            <span class="visitor-stat-value" id="footer-visitor-personal">1 回目</span>
+          </div>
+          <div class="visitor-stat-box">
+            <span class="visitor-stat-label">踏破した世界遺産</span>
+            <span class="visitor-stat-value" id="footer-explored-count">0 / 45</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <strong>世界遺産アトラス — World Heritage Atlas</strong>
+          <p>
+            ※ 収録している世界遺産の登録年・分類・基準・歴史的経緯はユネスコ世界遺産センター（UNESCO World Heritage Centre）の公開情報および歴史資料をもとに構成しています。地図データには Leaflet、Natural Earth、Esri / National Geographic World Map、Esri World Imagery を利用しています。
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+          <a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">Darksan アプリ一覧</a>
+          <a href="https://github.com/PG-Darksan/world-heritage-atlas" target="_blank" rel="noopener noreferrer">GitHub リポジトリ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Full Archival Reader Modal
+       ===================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="reader-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="reader-modal-title"
+    aria-hidden="true"
+  >
+    <article class="modal-sheet">
+      <div class="modal-topbar">
+        <span class="modal-breadcrumb" id="reader-breadcrumb">世界遺産アーカイブ</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn" id="reader-bookmark-btn">しおりに保存</button>
+          <button type="button" class="btn" id="reader-copy-btn">URLをコピー</button>
+          <button type="button" class="modal-close" id="reader-close-btn" aria-label="詳細を閉じる">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="reader-modal-body"></div>
+      <div class="modal-footer" id="reader-modal-footer"></div>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (deferred in order) -->
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./js/world-geo.js"></script>
+  <script src="./js/data-part1.js"></script>
+  <script src="./js/data-part2.js"></script>
+  <script src="./js/visitor-counter.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
