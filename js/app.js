@@ -272,7 +272,7 @@
         const base = L.tileLayer(
           'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
           {
-            attribution: 'Tiles &copy; Esri &mdash; Dark Gray Canvas',
+            attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community',
             maxNativeZoom: 16,
             maxZoom: 18,
           }
@@ -289,7 +289,7 @@
         activeTileLayer = L.tileLayer(
           'https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}',
           {
-            attribution: 'Tiles &copy; Esri &mdash; National Geographic',
+            attribution: 'Tiles &copy; Esri &mdash; National Geographic, Esri, Garmin, HERE, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, increment P Corp.',
             maxNativeZoom: 12,
             maxZoom: 16,
           }
@@ -300,7 +300,7 @@
       activeTileLayer = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
-          attribution: 'Tiles &copy; Esri &mdash; World Imagery',
+          attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community',
           maxNativeZoom: 17,
           maxZoom: 18,
         }
