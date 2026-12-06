@@ -891,25 +891,6 @@
           <h3>知られざる雑学・トリビア</h3>
           <div class="modal-trivia-grid">${triviaHtml}</div>
         </section>
-
-        <aside class="modal-pr-note" aria-label="PR：HisatorNotebook">
-          <div class="modal-pr-left">
-            <img src="./assets/images/hisator-logo.webp" width="28" height="28" alt="" decoding="async" />
-            <div>
-              <span class="pr-tag-mini" style="margin-right:6px;">PR</span>
-              <strong>HisatorNotebook</strong> で世界遺産の歴史年表や旅メモをマインドマップ整理（Windows / Android）
-            </div>
-          </div>
-          <a
-            class="btn"
-            href="https://hisator-notebook.com/"
-            target="_blank"
-            rel="sponsored noopener noreferrer"
-            style="white-space:nowrap;"
-          >
-            公式サイト ↗
-          </a>
-        </aside>
       </div>
     `;
 
