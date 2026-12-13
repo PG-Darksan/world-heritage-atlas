@@ -2,7 +2,7 @@
 
 世界地図と衛星写真を見ながら、6大陸のユネスコ世界遺産45選の**場所・歴史・登録経緯・知られざる雑学**を巡れるインタラクティブWeb図鑑です。ビルド不要の純粋な HTML / CSS / JavaScript で構成され、GitHub Pages 上で高速に動作します。
 
-- **公開URL**: https://pg-darksan.github.io/world-heritage-atlas/
+- **公開URL**: https://world-heritage-atlas.hisator-notebook.com/
 - **関連アプリ (PR)**: [HisatorNotebook](https://hisator-notebook.com/)
 
 ## 主な機能
